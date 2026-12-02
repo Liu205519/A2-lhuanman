@@ -1,0 +1,31 @@
+# Compiled output
+out/
+bin/
+build/
+*.class
+
+# Files the program writes when it runs
+A2-park-backup.txt
+A2-park-corrupt.txt
+
+# Scratch pad used while learning, not part of the submission
+scratch/
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/
+
+# WakaTime project marker, local to this machine
+.wakatime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Archives
+*.zip
