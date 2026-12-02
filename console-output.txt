@@ -1,0 +1,310 @@
+================================================================================
+ PROG2004 Object Oriented Programming - Assessment 2
+ Theme Park Attraction and Visitor Management System
+ Liu Huanman  |  Student ID 25259078
+
+ A scripted demonstration in eight parts. There is no user interface:
+ the main method plays the part of the park and prints what happens.
+================================================================================
+
+================================================================================
+ PART 1 - MODELLING THE PARK'S PEOPLE
+================================================================================
+Staff members:
+  | ID           | 101
+  | Name         | Alice Chen
+  | Age          | 34
+  | Role         | Ride Operator (staff)
+  | Experience   | 6 years
+
+  | ID           | 102
+  | Name         | Ben Torres
+  | Age          | 41
+  | Role         | Show Operator (staff)
+  | Experience   | 12 years
+
+  | ID           | 103
+  | Name         | Carla Ruiz
+  | Age          | 29
+  | Role         | Safety Inspector (staff)
+  | Experience   | 3 years
+
+  Visitors, printed in full
+  --------------------------------------------------------------------------------
+  | ID           | 501
+  | Name         | Jack Lee
+  | Age          | 22
+  | Role         | Visitor (Day Pass)
+  | Ticket       | Day Pass
+
+  Visitors ordered by age (Comparable)
+  --------------------------------------------------------------------------------
+  age 9  Emma Stone  (ID 504, Day Pass)
+  age 17  Mia Wong  (ID 502, Teen Pass)
+  age 22  Jack Lee  (ID 501, Day Pass)
+  age 28  Liam Chen  (ID 505, Day Pass)
+  age 31  Ava Brooks  (ID 506, Day Pass)
+  age 35  Noah Patel  (ID 503, Family Pass)
+  age 42  Mia Wong  (ID 507, Family Pass)
+
+  Two objects that describe the same person
+  --------------------------------------------------------------------------------
+  jack.equals(jackAgain)          : true
+  HashSet size after both added   : 1  (equals/hashCode are keyed on the ID)
+
+================================================================================
+ PART 2 - MODELLING THE PARK'S ATTRACTIONS
+================================================================================
+  | Type           | Ride
+  | ID             | RIDE-01
+  | Name           | Iron Comet
+  | Batch size     | 4
+  | Operator       | (none)
+  | Waiting        | 0
+  | Served         | 0
+  | Cycles run     | 0
+  | Ride type      | Roller coaster
+  | Inspection     | open
+
+  | Type           | Show
+  | ID             | SHOW-01
+  | Name           | Starlight Circus
+  | Batch size     | 6
+  | Operator       | (none)
+  | Waiting        | 0
+  | Served         | 0
+  | Cycles run     | 0
+  | Performance    | 45 minutes
+
+  | Facility      | TOILET-01
+  | Location      | Main plaza
+  | State         | open
+
+  Assigning and removing an operator
+  --------------------------------------------------------------------------------
+  Alice Chen now operates Iron Comet.
+  Alice Chen no longer operates Iron Comet.
+  Warning: Iron Comet has no operator to remove.   <- nothing left to remove
+  Alice Chen now operates Iron Comet.
+
+  A ride can be inspected, and is closed while it is
+  --------------------------------------------------------------------------------
+  Inspection started by Carla Ruiz - the item is now CLOSED and cannot be used. (Iron Comet halts rides until it reopens.)
+    item closed during inspection: true
+    Inspection result recorded: brake pads replaced
+    Inspection finished - the item is OPEN again. Result: brake pads replaced
+  ride status now: open | last inspection: brake pads replaced (by Carla Ruiz)
+
+  A toilet can be inspected through the same contract
+  --------------------------------------------------------------------------------
+  Inspection started by Carla Ruiz - the item is now CLOSED and cannot be used. (Main plaza toilets are closed to visitors.)
+    item closed during inspection: true
+    Inspection result recorded: cleaned and restocked
+    Inspection finished - the item is OPEN again. Result: cleaned and restocked
+
+  A show is not inspectable, and that is the point
+  --------------------------------------------------------------------------------
+  can a Ride  be inspected?  true
+  can a Toilet be inspected? true
+  can a Show  be inspected?  false   <- Show does not implement Inspectable
+
+================================================================================
+ PART 3 - THE WAITING LINE
+================================================================================
+  Joined the line for Iron Comet: Jack Lee (position 1).
+  Joined the line for Iron Comet: Mia Wong (position 2).
+  Joined the line for Iron Comet: Noah Patel (position 3).
+
+  Waiting line for Iron Comet (3 waiting):
+    1. Jack Lee (ID 501, age 22)
+    2. Mia Wong (ID 502, age 17)
+    3. Noah Patel (ID 503, age 35)
+
+  The visitor at the front is served first
+  --------------------------------------------------------------------------------
+  Next to be served at Iron Comet: Jack Lee (2 still waiting).
+  Next to be served at Iron Comet: Mia Wong (1 still waiting).
+
+  Waiting line for Iron Comet (1 waiting):
+    1. Noah Patel (ID 503, age 35)
+  Next to be served at Iron Comet: Noah Patel (0 still waiting).
+  Warning: nobody is waiting for Iron Comet.   <- line is empty now
+
+================================================================================
+ PART 4 - THE VISIT HISTORY
+================================================================================
+  Recorded in the history of Golden Carousel: Jack Lee (history now holds 1 visit(s)).
+  Recorded in the history of Golden Carousel: Noah Patel (history now holds 2 visit(s)).
+  Recorded in the history of Golden Carousel: Mia Wong (history now holds 3 visit(s)).
+  Recorded in the history of Golden Carousel: Mia Wong (history now holds 4 visit(s)).
+  Recorded in the history of Golden Carousel: Jack Lee (history now holds 5 visit(s)).   <- a repeat visit is allowed
+
+  has Noah visited the carousel?   true
+  has Liam visited the carousel?   false
+  visits recorded                  5
+
+  History of Golden Carousel (in service order) (5 visit(s)):
+    1. Jack Lee (ID 501, age 22, Day Pass)
+    2. Noah Patel (ID 503, age 35, Family Pass)
+    3. Mia Wong (ID 502, age 17, Teen Pass)
+    4. Mia Wong (ID 507, age 42, Family Pass)
+    5. Jack Lee (ID 501, age 22, Day Pass)
+
+  History of Golden Carousel (ordered by age) (5 visit(s)):
+    1. Mia Wong (ID 502, age 17, Teen Pass)
+    2. Jack Lee (ID 501, age 22, Day Pass)
+    3. Jack Lee (ID 501, age 22, Day Pass)
+    4. Noah Patel (ID 503, age 35, Family Pass)
+    5. Mia Wong (ID 507, age 42, Family Pass)
+
+  History of Golden Carousel (ordered by name, then age) (5 visit(s)):
+    1. Jack Lee (ID 501, age 22, Day Pass)
+    2. Jack Lee (ID 501, age 22, Day Pass)
+    3. Mia Wong (ID 502, age 17, Teen Pass)
+    4. Mia Wong (ID 507, age 42, Family Pass)
+    5. Noah Patel (ID 503, age 35, Family Pass)
+
+================================================================================
+ PART 5 - OPERATING AN ATTRACTION
+================================================================================
+
+  A ride with no operator refuses to run
+  --------------------------------------------------------------------------------
+  Alice Chen no longer operates Iron Comet.
+  Warning: Iron Comet did not run - no operator is assigned.
+
+  A ride with an operator and a line runs one cycle
+  --------------------------------------------------------------------------------
+  before: 4 waiting, 0 served, 0 cycle(s)
+  Iron Comet ran cycle 1: served 4 visitor(s), 0 still waiting.
+  after : 0 waiting, 4 served, 1 cycle(s)
+  Warning: Iron Comet did not run - nobody is waiting in the line.   <- the line is empty, so a ride stops
+
+  Waiting line for Iron Comet (0 waiting):
+    (nobody is waiting)
+
+  History of Iron Comet (in service order) (4 visit(s)):
+    1. Jack Lee (ID 501, age 22, Day Pass)
+    2. Mia Wong (ID 502, age 17, Teen Pass)
+    3. Noah Patel (ID 503, age 35, Family Pass)
+    4. Emma Stone (ID 504, age 9, Day Pass)
+
+  A ride closed for inspection refuses to run
+  --------------------------------------------------------------------------------
+  Inspection started by Carla Ruiz - the item is now CLOSED and cannot be used. (Iron Comet halts rides until it reopens.)
+  Joined the line for Iron Comet: Ava Brooks (position 1).
+  closed for inspection? true
+  Warning: Iron Comet did not run - it is closed for inspection.   <- refuses while closed
+  Inspection finished - the item is OPEN again. Result: brake pads replaced
+  Iron Comet ran cycle 2: served 1 visitor(s), 0 still waiting.   <- runs again once reopened
+
+  A show runs even to an empty house
+  --------------------------------------------------------------------------------
+  Ben Torres now operates Starlight Circus.
+  waiting visitors: 0
+  Starlight Circus ran cycle 1: served 0 visitor(s), 0 still waiting. (ran to an empty house)   <- an empty performance still counts
+  Starlight Circus ran cycle 2: served 0 visitor(s), 0 still waiting. (ran to an empty house)
+  cycles run: 2
+
+  A show still needs an operator
+  --------------------------------------------------------------------------------
+  Warning: Magic Tent did not run - no operator is assigned.
+
+================================================================================
+ PART 6 - MANAGING THE PARK
+================================================================================
+  Registered Ride RIDE-01 (Iron Comet).
+  Registered Ride RIDE-02 (Golden Carousel).
+  Registered Show SHOW-01 (Starlight Circus).
+  Registered Show SHOW-02 (Magic Tent).
+  Warning: an attraction with ID RIDE-01 is already registered.   <- the identifier is already taken
+
+  Looking an attraction up by its identifier
+  --------------------------------------------------------------------------------
+  Found by ID RIDE-01: Ride "Iron Comet" with 5 visit(s) recorded and 0 waiting.
+  Found by ID SHOW-01: Show "Starlight Circus" with 0 visit(s) recorded and 0 waiting.
+  Warning: no attraction with ID RIDE-99 is registered.
+
+  Seats served, per attraction
+  --------------------------------------------------------------------------------
+  Seats served, per attraction:
+    RIDE-01  Iron Comet: 5 seat(s)
+    RIDE-02  Golden Carousel: 5 seat(s)
+    SHOW-01  Starlight Circus: 0 seat(s)
+    SHOW-02  Magic Tent: 0 seat(s)
+    total seats (a repeat visit counts again): 10
+
+  Distinct visitors across the park
+  --------------------------------------------------------------------------------
+  Distinct visitors across Sunnyvale Park: 6
+    (HashSet holds: Jack Lee [501], Mia Wong [502], Noah Patel [503], Emma Stone [504], Ava Brooks [506], Mia Wong [507])
+
+  The seats add up to more than the people: the same visitor at two
+  attractions is two seats but only one distinct visitor - which is exactly
+  why an attraction's history is a List and the park's total is a Set.
+
+================================================================================
+ PART 7 - BACKING UP AND RESTORING THE PARK
+================================================================================
+
+  Saving the park
+  --------------------------------------------------------------------------------
+  Saved 4 attraction(s), 2 staff member(s) and 6 visitor(s) to "A2-park-backup.txt".
+
+  Loading it into a fresh park
+  --------------------------------------------------------------------------------
+  Loaded park "Restored Park": 4 attraction(s), 2 staff member(s), 6 visitor(s) from "A2-park-backup.txt".
+
+  Comparing the two parks
+  --------------------------------------------------------------------------------
+  attractions : 4 saved, 4 restored
+  RIDE-01  queue 0/0  history 5/5  cycles 2/2  operator Alice Chen/Alice Chen  -> MATCH
+  RIDE-02  queue 0/0  history 5/5  cycles 0/0  operator (none)/(none)  -> MATCH
+  SHOW-01  queue 0/0  history 0/0  cycles 2/2  operator Ben Torres/Ben Torres  -> MATCH
+  SHOW-02  queue 0/0  history 0/0  cycles 0/0  operator (none)/(none)  -> MATCH
+
+  A backup file that does not exist
+  --------------------------------------------------------------------------------
+  Warning: there is no backup file called "A2-park-missing.txt" - the park was left empty.
+  attractions in that park: 0
+
+  A backup file with broken lines
+  --------------------------------------------------------------------------------
+  wrote "A2-park-corrupt.txt" with two broken records
+  Loaded park "Park from a damaged file": 1 attraction(s), 1 staff member(s), 1 visitor(s) from "A2-park-corrupt.txt".
+    2 line(s) skipped, 3 problem(s) reported:
+      - line 5 skipped: batch size is not a number: "four"
+      - line 6: visitor 999 is not defined in the file
+      - line 7 skipped: no attraction with ID "RIDE-99"
+  the good record still loaded: Broken Ride with 1 visitor(s) waiting, (Jack Lee)
+
+================================================================================
+ PART 8 - RUNNING THE PARK CONCURRENTLY
+================================================================================
+  Queues: Thunder Loop 7, Sky Wheel 7, Evening Concert 2
+
+  Three attractions running at the same time
+  --------------------------------------------------------------------------------
+  [pool-1-thread-2] Sky Wheel ran cycle 1: served 3 visitor(s), 4 still waiting.
+  [pool-1-thread-3] Evening Concert ran cycle 1: served 2 visitor(s), 0 still waiting.
+  [pool-1-thread-1] Thunder Loop ran cycle 1: served 2 visitor(s), 5 still waiting.
+  [pool-1-thread-2] Sky Wheel ran cycle 2: served 3 visitor(s), 1 still waiting.
+  [pool-1-thread-3] Evening Concert ran cycle 2: served 0 visitor(s), 0 still waiting. (ran to an empty house)
+  [pool-1-thread-1] Thunder Loop ran cycle 2: served 2 visitor(s), 3 still waiting.
+
+  After the concurrent run
+  --------------------------------------------------------------------------------
+  Thunder Loop : 2 cycles, 4 served
+  Sky Wheel : 2 cycles, 6 served
+  Evening Concert : 2 cycles, 2 served
+  elapsed: 1.60 ms for all three attractions together
+
+  park-wide tally      : 12
+  sum of the histories : 12
+  tally is correct     : true   <- AtomicInteger never loses an update
+
+================================================================================
+ END OF DEMONSTRATION
+ Parts 1-8 demonstrated: inheritance, interfaces, abstract classes,
+ Queue, List, Comparator, HashMap, HashSet, file I/O and concurrency.
+================================================================================
