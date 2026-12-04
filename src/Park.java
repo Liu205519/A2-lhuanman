@@ -160,6 +160,23 @@ public class Park {
     }
 
     /**
+     * Collects the visitors the park has served, once each.
+     *
+     * <p>The set is built in one place so that the count and the printed report can
+     * never disagree: both read the same collection rather than each building its
+     * own copy of the logic.</p>
+     *
+     * @return the distinct visitors served anywhere in the park
+     */
+    private HashSet<Visitor> collectDistinctVisitors() {
+        HashSet<Visitor> unique = new HashSet<>();
+        for (Attraction attraction : attractions.values()) {
+            unique.addAll(attraction.getServedHistory());
+        }
+        return unique;
+    }
+
+    /**
      * Counts the distinct visitors the park has admitted today.
      *
      * <p>A {@code HashSet} is used because it holds each visitor once, however many
@@ -169,11 +186,7 @@ public class Park {
      * @return the number of different visitors served anywhere in the park
      */
     public int distinctVisitorCount() {
-        HashSet<Visitor> unique = new HashSet<>();
-        for (Attraction attraction : attractions.values()) {
-            unique.addAll(attraction.getServedHistory());
-        }
-        return unique.size();
+        return collectDistinctVisitors().size();
     }
 
     /**
@@ -183,10 +196,7 @@ public class Park {
      * @return a message describing the distinct visitors
      */
     public String distinctVisitorReport() {
-        HashSet<Visitor> unique = new HashSet<>();
-        for (Attraction attraction : attractions.values()) {
-            unique.addAll(attraction.getServedHistory());
-        }
+        HashSet<Visitor> unique = collectDistinctVisitors();
         StringBuilder report = new StringBuilder();
         report.append("Distinct visitors across ").append(parkName).append(": ")
                 .append(unique.size());
