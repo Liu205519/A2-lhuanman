@@ -4,7 +4,7 @@
  *
  * <p>This class exists to prove the point of the {@link Inspectable} interface. A
  * toilet has no identifier in the attraction series, no waiting line, no operator
- * and no cycles, so it cannot sensibly extend {@link Attraction} — and it shares
+ * and no cycles, so it cannot sensibly extend {@link Attraction} - and it shares
  * no ancestor with {@link Ride}. What it does share is the need to be inspected,
  * so it implements the same contract, and {@code Staff.performInspection} works on
  * it without knowing what it is.</p>
