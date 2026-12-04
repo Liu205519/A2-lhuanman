@@ -2,8 +2,8 @@
  * Models anybody the park keeps a record of: the staff who operate its
  * attractions and the visitors who come to enjoy them.
  *
- * <p>Both kinds of person need the same three pieces of information — an
- * identification number made of digits only, a name, and an age — so that
+ * <p>Both kinds of person need the same three pieces of information - an
+ * identification number made of digits only, a name, and an age - so that
  * information lives here once and is inherited by {@link Staff} and
  * {@link Visitor}. The class is abstract because a "generic person" with no role
  * in the park is not something the system ever needs.</p>
