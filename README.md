@@ -74,6 +74,23 @@ Toilet implements Inspectable         -> not an attraction at all
 
 ---
 
+## Where each part of the brief lives
+
+Use this to find the evidence for each rubric row quickly.
+
+| Part | What the brief asks for | Where it is | What the console shows |
+| --- | --- | --- | --- |
+| 1 | Staff and visitor classes, ordering by age, equality | `Person`, `Staff`, `Visitor`, `VisitorNameOrder` | "Visitors ordered by age", `jack.equals(jackAgain)` = true, HashSet size 1 |
+| 2 | Attraction family, Toilet, inspectable contract | `Attraction`, `Ride`, `Show`, `Toilet`, `Inspectable`, `InspectionRecord` | operator assigned and removed; "item closed during inspection: true"; Show is not inspectable |
+| 3 | Waiting line, FIFO, feedback | `Attraction.joinLine/serveNext/displayLine` | "Joined the line … (position 1)", "Next to be served … (2 still waiting)" |
+| 4 | Visit history, two orderings | `Attraction.recordVisit/hasVisited/displayHistory*` | history in service order, by age, and by name then age |
+| 5 | Running a cycle, refusing with a reason | `Attraction.runCycle`, `Ride.canRun`, `Show.canRun` | four refusals, and a show "ran to an empty house" |
+| 6 | Park lookup, seats, distinct visitors | `Park` (`HashMap`, `HashSet`) | "Found by ID …", seats per attraction, distinct visitors |
+| 7 | Backup and restore, coping with bad files | `ParkStorage` | 4 attractions all `MATCH`; missing file and damaged file warnings |
+| 8 | Concurrent cycles, park-wide total | `AttractionRunner`, `ParkTally` | `[pool-1-thread-2] …`, "tally 12 / sum 12" |
+
+---
+
 ## Collections used, and why
 
 | Collection | Where | Why this one |
