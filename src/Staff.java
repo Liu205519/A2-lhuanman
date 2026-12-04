@@ -69,7 +69,7 @@ public final class Staff extends Person {
      * Carries out an inspection on anything that can be inspected.
      *
      * <p>The parameter is the interface, not a ride or a toilet, so this one method
-     * works for both — and for any inspectable thing added to the park later.</p>
+     * works for both - and for any inspectable thing added to the park later.</p>
      *
      * @param target the item to inspect
      * @param result the result to record
