@@ -11,7 +11,7 @@ import java.util.Queue;
  * <p>Everything a {@link Ride} and a {@link Show} have in common lives here: the
  * identifier, the name, the waiting line, the record of who has been served, the
  * operator, how many visitors are served per cycle, and how many cycles have run.
- * The class is abstract because the park has no "generic attraction" — every real
+ * The class is abstract because the park has no "generic attraction" - every real
  * attraction is either a ride or a show, and each of those decides for itself
  * whether a cycle may run.</p>
  *
